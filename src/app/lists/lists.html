@@ -1,0 +1,27 @@
+<input type="text" [(ngModel)]="searchTerm" placeholder="Search products..." class="form-control form-control-lg" />
+<br>
+<ol>
+  <li *ngFor="let product of filteredProducts()">
+    {{ product.name }}
+    <ul>
+      <li>Price: {{product.price}}</li>
+      <li>Description: {{product.description}}</li>
+      <li>Stock: {{product.number}}</li>
+      
+      <!-- Shop Now only if stock available -->
+      <a *ngIf="product.number > 0"
+         routerLink="/cart" 
+         [queryParams]="{id: product.id, name: product.name, price: product.price}" 
+         (click)="decreaseStock(product)" 
+         class="btn btn-dark">
+         Add to Cart
+      </a>
+
+      <!-- Show message if stock is 0 -->
+      <span *ngIf="product.number === 0" class="text-danger">No stock</span>
+    </ul>
+    <br>
+  </li>
+</ol>
+
+

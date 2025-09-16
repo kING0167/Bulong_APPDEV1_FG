@@ -1,0 +1,19 @@
+<div *ngIf="items.length > 0">
+  <h3>Product added to cart:</h3>
+  <br>
+  <ul>
+    <li *ngFor="let item of items; let i = index">
+        <p>Name: {{item.name}}</p>
+        <p>Price: ${{item.price}}</p>
+        <p>Quantity: {{item.quantity}}</p>
+        <p>Total: ${{item.price * item.quantity}}</p>
+        <button (click)="removeItem(i)" class="btn btn-danger">Remove</button>
+    </li>
+  </ul>
+  <a routerLink="/lists" class="btn btn-dark">Go back to Lists</a>
+</div>
+
+<div *ngIf="items.length === 0">
+  <p>No products in your cart</p>
+  <a routerLink="/lists" class="btn btn-dark">Go back</a>
+</div>
